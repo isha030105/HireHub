@@ -1,10 +1,11 @@
+
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 
-export default function ApplyPage() {
+function ApplyForm() {
   const searchParams = useSearchParams();
   const jobTitle = searchParams.get("title") || "Job Application";
 
@@ -27,20 +28,20 @@ export default function ApplyPage() {
     }
 
     const { error } = await supabase.from("applications").insert({
-  user_id: user.id,
-  job_title: jobTitle,
-  full_name: fullName,
-  email: email,
-  phone: phone,
-  resume: resume,
-});
+      user_id: user.id,
+      job_title: jobTitle,
+      full_name: fullName,
+      email: email,
+      phone: phone,
+      resume: resume,
+    });
 
-if (error) {
-  setMessage(error.message);
-  return;
-}
+    if (error) {
+      setMessage(error.message);
+      return;
+    }
 
-setMessage("Application submitted successfully!");
+    setMessage("Application submitted successfully!");
   }
 
   return (
@@ -110,5 +111,13 @@ setMessage("Application submitted successfully!");
         </a>
       </div>
     </div>
+  );
+}
+
+export default function ApplyPage() {
+  return (
+    <Suspense fallback={<div className="p-10 text-center">Loading application form...</div>}>
+      <ApplyForm />
+    </Suspense>
   );
 }
