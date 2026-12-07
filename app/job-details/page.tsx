@@ -1,4 +1,4 @@
-
+import { createClient } from "@/utils/supabase/server";
 const jobDetails: Record<string, {
   company: string;
   location: string;
@@ -78,7 +78,20 @@ const jobDetails: Record<string, {
       "Build and maintain APIs.",
       "Manage databases."
     ]
-  }
+  },
+    "Web Developer": {
+    company: "WebWorks Studio",
+    location: "Delhi",
+    salary: "INR 4-6 LPA",
+    description: "We are looking for a motivated Web Developer to join our team in Delhi. The candidate should have knowledge of HTML, CSS, JavaScript and React. Responsibilities include developing responsive websites, maintaining web applications, fixing bugs and collaborating with the design team. Freshers with good technical skills are welcome to apply.",
+    skills: ["HTML", "CSS", "JavaScript", "React"],
+    responsibilities: [
+      "Develop responsive websites.",
+      "Maintain web applications.",
+      "Fix bugs and improve performance.",
+      "Collaborate with the design team."
+    ]
+  },
 };
 
 export default async function JobDetails({
@@ -88,8 +101,23 @@ export default async function JobDetails({
 }) {
   const params = await searchParams;
   const title = params.title || "";
-  const job = jobDetails[title];
+  const supabase = await createClient();
 
+const { data: databaseJob } = await supabase
+  .from("jobs")
+  .select("*")
+  .eq("title", title)
+  .maybeSingle();
+
+const fallbackJob = jobDetails[title];
+
+const job = databaseJob
+  ? {
+      ...databaseJob,
+      skills: fallbackJob?.skills ?? [],
+      responsibilities: fallbackJob?.responsibilities ?? [],
+    }
+  : fallbackJob;
   return (
     <div className="min-h-screen bg-gray-50">
 
@@ -129,7 +157,7 @@ export default async function JobDetails({
               Required Skills
             </h2>
             <ul className="list-disc ml-6 mt-3 text-gray-600 space-y-2">
-              {job.skills.map((skill) => (
+              {(job.skills ?? []).map((skill: string) => (
                 <li key={skill}>{skill}</li>
               ))}
             </ul>
@@ -138,7 +166,7 @@ export default async function JobDetails({
               Responsibilities
             </h2>
             <ul className="list-disc ml-6 mt-3 text-gray-600 space-y-2">
-              {job.responsibilities.map((item) => (
+             {(job.responsibilities ?? []).map((item: string) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
