@@ -61,7 +61,7 @@ function ApplyForm() {
             placeholder="Full Name"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="w-full border rounded-lg px-4 py-3"
+            className="w-full border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-900 placeholder:text-gray-500 placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
             required
           />
 
@@ -70,7 +70,7 @@ function ApplyForm() {
             placeholder="Email Address"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full border rounded-lg px-4 py-3"
+            className="w-full border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-900 placeholder:text-gray-500 placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
             required
           />
 
@@ -79,7 +79,7 @@ function ApplyForm() {
             placeholder="Phone Number"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="w-full border rounded-lg px-4 py-3"
+            className="w-full border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-900 placeholder:text-gray-500 placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
             required
           />
 
@@ -87,7 +87,7 @@ function ApplyForm() {
             placeholder="Resume link (Google Drive or portfolio link)"
             value={resume}
             onChange={(e) => setResume(e.target.value)}
-            className="w-full border rounded-lg px-4 py-3"
+            className="w-full border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-900 placeholder:text-gray-500 placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
             rows={3}
             required
           />
