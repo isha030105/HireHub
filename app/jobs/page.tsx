@@ -16,8 +16,8 @@ const jobs = jobsData ?? [];
 if (error) console.log("JOBS ERROR:", error.message);
 
   const params = await searchParams;
-  const keyword = params.keyword?.toLowerCase() || "";
-  const location = params.location?.toLowerCase() || "";
+  const keyword = params.keyword?.trim().toLowerCase() || "";
+const location = params.location?.trim().toLowerCase() || "";
 
   const filteredJobs = jobs.filter((job) => {
     const matchesKeyword =
@@ -41,7 +41,7 @@ if (error) console.log("JOBS ERROR:", error.message);
         </a>
 
         <div className="flex gap-2 sm:gap-4 items-center">
-          <a href="/" className="hover:text-blue-600">Home</a>
+         <a href="/" className="text-blue-600 hover:text-blue-700">Home</a>
           <a href="/jobs" className="text-blue-600 font-semibold">Find Jobs</a>
           <a href="/login" className="bg-blue-600 text-white px-5 py-2 rounded-lg">
             Login
